@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影广场</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="page-shell">
+<header class="hero">
+    <div class="hero__copy">
+        <p class="eyebrow">Movie Notebook</p>
+        <h1>像豆瓣一样，先看列表，再认真写下你的感受。</h1>
+        <p class="hero__text">这里有电影列表、详情页、评分和评论。所有数据都会写入你的本地 MySQL 数据库。</p>
+    </div>
+</header>
+
+<main class="content">
+    <section class="section-head">
+        <h2>精选电影</h2>
+        <p>点击卡片查看详情、评分和评论。</p>
+    </section>
+
+    <section class="movie-grid">
+        <article class="movie-card" th:each="movie : ${movies}">
+            <a class="movie-card__poster-link" th:href="@{|/movies/${movie.id()}|}">
+                <img class="movie-card__poster" th:src="${movie.posterUrl()}" th:alt="${movie.title()}">
+            </a>
+            <div class="movie-card__body">
+                <div class="movie-card__meta">
+                    <span th:text="${movie.genre()}">剧情</span>
+                    <span th:text="${movie.releaseYear()}">2024</span>
+                </div>
+                <h3>
+                    <a th:href="@{|/movies/${movie.id()}|}" th:text="${movie.title()}">电影名</a>
+                </h3>
+                <p class="subtle" th:text="${movie.originalTitle()}">Original Title</p>
+                <p class="movie-card__rating">
+                    <strong th:text="${#numbers.formatDecimal(movie.averageRating(), 1, 1)}">0.0</strong>
+                    <span th:text="|${movie.reviewCount()} 条评论|">0 条评论</span>
+                </p>
+                <p class="movie-card__synopsis" th:text="${movie.synopsis()}">电影简介</p>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+com/example/movieapp/dto/ReviewResponse.class
+com/example/movieapp/dto/MovieSummary.class
+com/example/movieapp/service/MovieService.class
+com/example/movieapp/config/WebConfig.class
+com/example/movieapp/repository/MovieRepository.class
+com/example/movieapp/dto/MovieDetailResponse.class
+com/example/movieapp/controller/MovieController.class
+com/example/movieapp/model/Movie.class
+com/example/movieapp/form/ReviewForm.class
+com/example/movieapp/MovieAppApplication.class
+com/example/movieapp/config/DataSeeder.class
+com/example/movieapp/dto/MovieStats.class
+com/example/movieapp/repository/ReviewRepository.class
+com/example/movieapp/model/Review.class
+com/example/movieapp/controller/ApiExceptionHandler.class
+com/example/movieapp/dto/PageResponse.class

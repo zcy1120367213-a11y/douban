@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="|${movie.title} - 电影详情|">电影详情</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="page-shell">
+<main class="detail-layout">
+    <a class="back-link" th:href="@{/}">← 返回列表</a>
+
+    <section class="detail-hero">
+        <img class="detail-poster" th:src="${movie.posterUrl}" th:alt="${movie.title}">
+        <div class="detail-copy">
+            <p class="eyebrow" th:text="${movie.genre}">剧情</p>
+            <h1 th:text="${movie.title}">电影名</h1>
+            <p class="subtle" th:text="${movie.originalTitle}">Original Title</p>
+
+            <div class="detail-stats">
+                <div>
+                    <span class="label">评分</span>
+                    <strong th:text="${#numbers.formatDecimal(averageRating, 1, 1)}">0.0</strong>
+                </div>
+                <div>
+                    <span class="label">评论数</span>
+                    <strong th:text="${#lists.size(movie.reviews)}">0</strong>
+                </div>
+                <div>
+                    <span class="label">片长</span>
+                    <strong th:text="|${movie.durationMinutes} 分钟|">120 分钟</strong>
+                </div>
+            </div>
+
+            <dl class="detail-meta">
+                <div>
+                    <dt>导演</dt>
+                    <dd th:text="${movie.director}">导演</dd>
+                </div>
+                <div>
+                    <dt>主演</dt>
+                    <dd th:text="${movie.castMembers}">主演</dd>
+                </div>
+                <div>
+                    <dt>地区</dt>
+                    <dd th:text="${movie.region}">地区</dd>
+                </div>
+                <div>
+                    <dt>上映</dt>
+                    <dd th:text="${movie.releaseYear}">年份</dd>
+                </div>
+            </dl>
+
+            <p class="detail-synopsis" th:text="${movie.synopsis}">简介</p>
+        </div>
+    </section>
+
+    <section class="panel" th:if="${successMessage}">
+        <p class="success-message" th:text="${successMessage}">提交成功</p>
+    </section>
+
+    <section class="panel">
+        <div class="section-head">
+            <h2>写短评</h2>
+            <p>给这部电影打一个 1 到 10 分。</p>
+        </div>
+
+        <form class="review-form" th:action="@{|/movies/${movie.id}/reviews|}" th:object="${reviewForm}" method="post">
+            <label>
+                <span>昵称</span>
+                <input type="text" th:field="*{nickname}" placeholder="比如：阿周">
+                <small class="error" th:if="${#fields.hasErrors('nickname')}" th:errors="*{nickname}">昵称错误</small>
+            </label>
+
+            <label>
+                <span>评分</span>
+                <input type="number" th:field="*{rating}" min="1" max="10" placeholder="8">
+                <small class="error" th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}">评分错误</small>
+            </label>
+
+            <label>
+                <span>评论</span>
+                <textarea th:field="*{content}" rows="5" placeholder="写下你为什么喜欢，或者不喜欢它"></textarea>
+                <small class="error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}">评论错误</small>
+            </label>
+
+            <button type="submit">提交评分</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="section-head">
+            <h2>全部评论</h2>
+            <p th:text="|共 ${#lists.size(movie.reviews)} 条|">共 0 条</p>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(movie.reviews)}">
+            还没有人评论，成为第一个打分的人。
+        </div>
+
+        <div class="review-list" th:unless="${#lists.isEmpty(movie.reviews)}">
+            <article class="review-item" th:each="review : ${movie.reviews}">
+                <div class="review-item__head">
+                    <strong th:text="${review.nickname}">用户</strong>
+                    <span th:text="|${review.rating} / 10|">8 / 10</span>
+                    <time th:text="${#temporals.format(review.createdAt, 'yyyy-MM-dd HH:mm')}">2026-03-30 10:00</time>
+                </div>
+                <p th:text="${review.content}">评论内容</p>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

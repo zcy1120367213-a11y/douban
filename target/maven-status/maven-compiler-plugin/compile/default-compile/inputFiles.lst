@@ -1,0 +1,16 @@
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/MovieAppApplication.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/config/DataSeeder.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/config/WebConfig.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/controller/ApiExceptionHandler.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/controller/MovieController.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/dto/MovieDetailResponse.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/dto/MovieStats.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/dto/MovieSummary.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/dto/PageResponse.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/dto/ReviewResponse.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/form/ReviewForm.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/model/Movie.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/model/Review.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/repository/MovieRepository.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/repository/ReviewRepository.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/service/MovieService.java
