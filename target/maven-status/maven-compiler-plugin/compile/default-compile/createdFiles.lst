@@ -4,6 +4,7 @@ com/example/movieapp/service/MovieService.class
 com/example/movieapp/config/WebConfig.class
 com/example/movieapp/repository/MovieRepository.class
 com/example/movieapp/dto/MovieDetailResponse.class
+com/example/movieapp/form/CreateMovieForm.class
 com/example/movieapp/controller/MovieController.class
 com/example/movieapp/model/Movie.class
 com/example/movieapp/form/ReviewForm.class

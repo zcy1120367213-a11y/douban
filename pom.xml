@@ -18,7 +18,7 @@
     <description>Movie review app with local MySQL</description>
 
     <properties>
-        <java.version>23</java.version>
+        <java.version>17</java.version>
     </properties>
 
     <dependencies>

@@ -8,6 +8,7 @@
 /Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/dto/MovieSummary.java
 /Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/dto/PageResponse.java
 /Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/dto/ReviewResponse.java
+/Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/form/CreateMovieForm.java
 /Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/form/ReviewForm.java
 /Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/model/Movie.java
 /Users/zhouchenyu/IdeaProjects/untitled/src/main/java/com/example/movieapp/model/Review.java

@@ -57,6 +57,12 @@ http://localhost:8080
 GET /api/movies?page=0&size=6&keyword=
 ```
 
+新增电影接口：
+
+```text
+POST /api/movies
+```
+
 默认允许的前端本地地址：
 
 - `http://localhost:5173`

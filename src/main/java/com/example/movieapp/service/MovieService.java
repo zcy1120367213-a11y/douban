@@ -3,6 +3,7 @@ package com.example.movieapp.service;
 import com.example.movieapp.dto.MovieStats;
 import com.example.movieapp.dto.MovieSummary;
 import com.example.movieapp.dto.PageResponse;
+import com.example.movieapp.form.CreateMovieForm;
 import com.example.movieapp.form.ReviewForm;
 import com.example.movieapp.model.Movie;
 import com.example.movieapp.model.Review;
@@ -95,5 +96,26 @@ public class MovieService {
         review.setRating(form.getRating());
         review.setContent(form.getContent().trim());
         return reviewRepository.save(review);
+    }
+
+    @Transactional
+    public Movie createMovie(CreateMovieForm form) {
+        String normalizedTitle = form.getTitle().trim();
+        if (movieRepository.existsByTitle(normalizedTitle)) {
+            throw new IllegalStateException("电影已存在: " + normalizedTitle);
+        }
+
+        Movie movie = new Movie();
+        movie.setTitle(normalizedTitle);
+        movie.setOriginalTitle(form.getOriginalTitle().trim());
+        movie.setDirector(form.getDirector().trim());
+        movie.setCastMembers(form.getCastMembers().trim());
+        movie.setGenre(form.getGenre().trim());
+        movie.setReleaseYear(form.getReleaseYear());
+        movie.setRegion(form.getRegion().trim());
+        movie.setDurationMinutes(form.getDurationMinutes());
+        movie.setSynopsis(form.getSynopsis().trim());
+        movie.setPosterUrl(form.getPosterUrl().trim());
+        return movieRepository.save(movie);
     }
 }

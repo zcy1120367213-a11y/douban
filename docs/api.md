@@ -178,7 +178,75 @@ Content-Type: application/json
 }
 ```
 
-## 4. 错误响应
+## 4. 新增电影
+
+请求：
+
+```http
+POST /api/movies
+Content-Type: application/json
+```
+
+请求体：
+
+```json
+{
+  "title": "罗马",
+  "originalTitle": "Roma",
+  "director": "Alfonso Cuaron",
+  "castMembers": "Yalitza Aparicio / Marina de Tavira",
+  "genre": "剧情",
+  "releaseYear": 2018,
+  "region": "墨西哥 / 美国",
+  "durationMinutes": 135,
+  "synopsis": "一个中产家庭与女佣在时代动荡中的日常和裂痕。",
+  "posterUrl": "https://example.com/roma.jpg"
+}
+```
+
+成功响应：
+
+状态码：
+
+```text
+201 Created
+```
+
+响应体：
+
+```json
+{
+  "id": 13,
+  "title": "罗马",
+  "originalTitle": "Roma",
+  "director": "Alfonso Cuaron",
+  "castMembers": "Yalitza Aparicio / Marina de Tavira",
+  "genre": "剧情",
+  "releaseYear": 2018,
+  "region": "墨西哥 / 美国",
+  "durationMinutes": 135,
+  "synopsis": "一个中产家庭与女佣在时代动荡中的日常和裂痕。",
+  "posterUrl": "https://example.com/roma.jpg",
+  "averageRating": 0.0,
+  "reviewCount": 0,
+  "reviews": []
+}
+```
+
+请求字段约束：
+
+- `title`: 必填，最长 120 个字符
+- `originalTitle`: 必填，最长 120 个字符
+- `director`: 必填，最长 80 个字符
+- `castMembers`: 必填，最长 255 个字符
+- `genre`: 必填，最长 50 个字符
+- `releaseYear`: 必填，范围 `1888 - 2100`
+- `region`: 必填，最长 50 个字符
+- `durationMinutes`: 必填，范围 `1 - 600`
+- `synopsis`: 必填，最长 1000 个字符
+- `posterUrl`: 必填，最长 255 个字符
+
+## 5. 错误响应
 
 ### 电影不存在
 
@@ -222,7 +290,26 @@ Content-Type: application/json
 }
 ```
 
-## 5. 前端联调说明
+### 电影标题重复
+
+状态码：
+
+```text
+409 Conflict
+```
+
+响应体：
+
+```json
+{
+  "timestamp": "2026-03-31T11:52:21.233",
+  "status": 409,
+  "error": "CONFLICT",
+  "message": "电影已存在: 罗马"
+}
+```
+
+## 6. 前端联调说明
 
 - 默认允许跨域的前端地址是 `http://localhost:5173` 和 `http://localhost:3000`
 - 如果你的前端端口不同，修改 [application.properties](/Users/zhouchenyu/IdeaProjects/untitled/src/main/resources/application.properties) 中的 `app.cors.allowed-origins`

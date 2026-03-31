@@ -4,6 +4,7 @@ import com.example.movieapp.dto.MovieDetailResponse;
 import com.example.movieapp.dto.PageResponse;
 import com.example.movieapp.dto.MovieSummary;
 import com.example.movieapp.dto.ReviewResponse;
+import com.example.movieapp.form.CreateMovieForm;
 import com.example.movieapp.form.ReviewForm;
 import com.example.movieapp.model.Movie;
 import com.example.movieapp.model.Review;
@@ -31,6 +32,13 @@ public class MovieController {
         this.movieService = movieService;
     }
 
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public MovieDetailResponse createMovie(@Valid @RequestBody CreateMovieForm createMovieForm) {
+        Movie movie = movieService.createMovie(createMovieForm);
+        return toMovieDetailResponse(movie);
+    }
+
     @GetMapping
     public PageResponse<MovieSummary> listMovies(
             @RequestParam(defaultValue = "") String keyword,
@@ -43,6 +51,10 @@ public class MovieController {
     @GetMapping("/{id}")
     public MovieDetailResponse getMovie(@PathVariable Long id) {
         Movie movie = movieService.findMovieDetail(id);
+        return toMovieDetailResponse(movie);
+    }
+
+    private MovieDetailResponse toMovieDetailResponse(Movie movie) {
         List<ReviewResponse> reviews = movie.getReviews()
                 .stream()
                 .map(this::toReviewResponse)
